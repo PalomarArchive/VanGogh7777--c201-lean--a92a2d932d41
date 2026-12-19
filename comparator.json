@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "C201.AppendixB.torusDurationClockCorrelation_eq_forward",
+    "C201.AppendixB.GeneratorLaw.torus",
+    "C201.AppendixB.GeneratorLaw.weighted",
+    "C201.AppendixB.GeneratorLaw.entropy",
+    "C201.AppendixB.GeneratorLaw.epigraph",
+    "C201.AppendixB.compatible_liminf",
+    "C201.AppendixB.appendixB_sharp_price"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

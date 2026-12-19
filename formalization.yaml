@@ -1,0 +1,151 @@
+version: v1
+project:
+  name: The sharp entropy price of two prescribed harmonics
+  description: >
+    How little dissipation is compatible with two measurements of a stationary
+    diffusion? On compact connected tori, we observe the first two cosine
+    correlations of a visible angle at an independent exponential time.
+    For the forward and stationary reversed generators we prove a weighted
+    displacement bound and a full-path relative entropy upper bound.
+    These put the two normalized deficits and the entropy cost in a closed
+    convex epigraph. As the mean visible mobility m tends to zero with
+    C₁ = 1/(1+m) and (1−C₂)/m tending to r in (0,4), the least compatible
+    entropy rate per unit mobility converges to the lower boundary at (1,r).
+    For each positive cost tolerance and every sufficiently late prescribed
+    target, one smooth strictly elliptic stationary diffusion on a three-torus
+    attains both correlations and the specified mobility exactly.
+  authors: [Mark Gladden]
+  responsible_maintainers:
+  - name: Mark Gladden
+    github: VanGogh7777
+  license: Apache-2.0
+classification:
+  arxiv: [math.PR, math-ph, cond-mat.stat-mech]
+  msc2020: ['60J60', '60H10', '82C31']
+sources:
+- type: paper
+  title: When the detector can carry the drive
+  authors: [Mark Gladden]
+  id: sha256:dc16e2a96f59b0f3a3307f6b4a073ea35bc599c79447e12c9bd5a7cca9d8e39e
+  location: Paid calibration v1.1, Section 2 on p. 2 and Appendix B on pp. 13–14, including equations (10) and (11).
+  relationship: formalizes
+  note: >
+    The included manuscript states the result. The accompanying coverage note
+    describes this separate proof of the sharp two-harmonic price. The
+    finite-calibration supplement mentioned on p. 14 has different coverage.
+- type: paper
+  title: Entropy Production along a Stochastic Trajectory and an Integral Fluctuation Theorem
+  authors: [Udo Seifert]
+  id: doi:10.1103/PhysRevLett.95.040602
+  url: https://doi.org/10.1103/PhysRevLett.95.040602
+  location: Manuscript reference [1], discussed in Section 9.
+  relationship: background
+  note: The trajectory convention motivates the comparison of forward and reversed path laws.
+- type: paper
+  title: Thermodynamic Bounds on Correlation Times
+  authors: [Andreas Dechant, Jérôme Garnier-Brun, Shin-ichi Sasa]
+  id: doi:10.1103/PhysRevLett.131.167101
+  url: https://doi.org/10.1103/PhysRevLett.131.167101
+  location: Manuscript reference [5], discussed in Section 9.
+  relationship: background
+  note: Time-symmetric correlations can constrain dissipation even when a projection hides the direction of time.
+- type: paper
+  title: Tightest bound on hidden entropy production from partially observed dynamics
+  authors: [Jannik Ehrich]
+  id: doi:10.1088/1742-5468/ac150e
+  url: https://doi.org/10.1088/1742-5468/ac150e
+  location: Manuscript reference [6], discussed in Section 9.
+  relationship: background
+  note: Minimization over hidden network completions provides related context for the diffusion optimization.
+status:
+  scope: >
+    Appendix B in clock units. Positive periods, visible angle of period 2π,
+    even time-reversal parity, smooth strictly positive stationary density,
+    smooth symmetric positive-definite mobility, and divergence-free stationary
+    flux. The two signed divergence-form generators are specified by the
+    martingale problems for smooth periodic tests. The reverse law is fixed
+    on full windows. The limiting infimum is over regular models with the
+    measured values fixed. There is no common dimension or mixing bound.
+    The sharp limit is on the interior slice 0 < r < 4.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+  - declaration: C201.AppendixB.torusDurationClockCorrelation_eq_forward
+    file: src/NativeTorusWindowFrontier.lean
+    comparator_config: comparator.json
+  - declaration: C201.AppendixB.GeneratorLaw.torus
+    file: src/NativePriceAppendixB.lean
+    comparator_config: comparator.json
+  - declaration: C201.AppendixB.GeneratorLaw.weighted
+    file: src/NativePriceLower.lean
+    comparator_config: comparator.json
+  - declaration: C201.AppendixB.GeneratorLaw.entropy
+    file: src/NativePriceLower.lean
+    comparator_config: comparator.json
+  - declaration: C201.AppendixB.GeneratorLaw.epigraph
+    file: src/NativePriceLower.lean
+    comparator_config: comparator.json
+  - declaration: C201.AppendixB.compatible_liminf
+    file: src/NativePriceAppendixB.lean
+    comparator_config: comparator.json
+  - declaration: C201.AppendixB.appendixB_sharp_price
+    file: src/NativePriceAppendixB.lean
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    framework: Phaedrus and OpenAI Codex in the AbPh research workflow
+    notes: >
+      Mark Gladden directed the research and selected the scope. Phaedrus
+      assisted in developing the manuscript. Codex agents wrote most of
+      the formal proofs, developed the stochastic-analysis arguments,
+      checked the statements against the paper and prepared the Lean project.
+      The final mathematical joins were developed in two supervisor attempts.
+fidelity:
+  divergences: >
+    The proof uses the specified signed generators and derives the weak
+    representations. It proves the path KL upper bound needed for the price.
+    Section 2's KL equality and the reversible-reference calculation are
+    outside the selection. The construction varies the weights of smooth
+    selector patches and permits a nonuniform stationary selector marginal.
+    The visible mobility and both observations are exact. The cost guarantee
+    is asymptotic. No finite-m minimum, boundary-value price, forward-only
+    adjoint theorem, unique generator, or finite-calibration result is claimed.
+review:
+  status: agent-reviewed
+  notes: >
+    A separate Codex reviewer compared Section 2, Appendix B and the exact
+    compiled model and proofs. This is an automated source-fidelity review.
+    There is no claim of independent human peer review.
+alignment:
+  namespace: C201.AppendixB
+  statements:
+  - source: Appendix B p. 13, exponential-clock symmetric and forward cosine observations agree
+    lean: C201.AppendixB.torusDurationClockCorrelation_eq_forward
+    module: NativeTorusWindowFrontier
+    status: proved
+  - source: Section 2 p. 2, compact connected torus for all admissible periods
+    lean: C201.AppendixB.GeneratorLaw.torus
+    module: NativePriceAppendixB
+    status: proved
+  - source: Appendix B p. 13, equation (11) including zero duration
+    lean: C201.AppendixB.GeneratorLaw.weighted
+    module: NativePriceLower
+    status: proved
+  - source: Section 2 p. 2 and Appendix B p. 13, path relative entropy upper bound at positive duration
+    lean: C201.AppendixB.GeneratorLaw.entropy
+    module: NativePriceLower
+    status: proved
+  - source: Appendix B p. 13, finite-mobility lower constraint in the closed upper epigraph of (10)
+    lean: C201.AppendixB.GeneratorLaw.epigraph
+    module: NativePriceLower
+    status: proved
+  - source: Appendix B p. 13, universal lower limit with varying models
+    lean: C201.AppendixB.compatible_liminf
+    module: NativePriceAppendixB
+    status: proved
+  - source: Appendix B pp. 13–14, prescribed-target infimum and exact smooth three-torus witnesses
+    lean: C201.AppendixB.appendixB_sharp_price
+    module: NativePriceAppendixB
+    status: proved
